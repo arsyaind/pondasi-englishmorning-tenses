@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering English Verbs & 16 Tenses</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (Personal Editorial Serif), Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            mist: '#F5F8FC',
+            ink: '#0F172A',
+            navy: {
+              DEFAULT: '#1E3A8A',
+              dark: '#172554',
+              accent: '#1D4ED8',
+              soft: '#EFF6FF',
+              border: '#BFDBFE',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Cool navy-mist editorial surface & subtle dot texture */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F5F8FC;
+      background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+      background-size: 24px 24px;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Editorial card elevation with subtle navy tint shadow */
+    .editorial-card {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.1), 0 1px 3px rgba(30, 58, 138, 0.05);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .editorial-card:hover {
+      box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.15), 0 2px 6px rgba(30, 58, 138, 0.07);
+    }
+
+    /* Direction-aware smooth slide transitions */
+    .slide {
+      display: none;
+    }
+
+    .slide.active.dir-next {
+      display: flex;
+      animation: slideNextIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide.active.dir-prev {
+      display: flex;
+      animation: slidePrevIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideNextIn {
+      from {
+        opacity: 0;
+        transform: translateX(18px) translateY(4px);
+        filter: blur(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes slidePrevIn {
+      from {
+        opacity: 0;
+        transform: translateX(-18px) translateY(4px);
+        filter: blur(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    /* Active Recall Formula Blur Mode */
+    body.blur-formulas .formula-chip:not(.revealed) {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+      opacity: 0.85;
+    }
+
+    body.blur-formulas .formula-chip:not(.revealed):hover {
+      filter: blur(2.5px);
+      opacity: 1;
+    }
+
+    .formula-chip {
+      transition: filter 0.22s ease, opacity 0.22s ease, transform 0.2s ease;
+    }
+
+    /* Hide scrollbar on pill nav for clean mobile look */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-mist text-ink selection:bg-navy selection:text-white">
+
+  <!-- Ambient Cool Navy & Sky Gradient Auras -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-blue-200/40 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-[26rem] h-[26rem] rounded-full bg-sky-200/40 blur-3xl"></div>
+    <div class="absolute -bottom-32 left-1/4 w-[30rem] h-[30rem] rounded-full bg-indigo-100/45 blur-3xl"></div>
+  </div>
+
+  <!-- Top Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-slate-200/90 z-50">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-navy-dark via-navy to-sky-500 transition-all duration-300 ease-out" style="width: 8.33%;"></div>
+  </div>
+
+  <!-- Minimalist Editorial Top Utility Strip -->
+  <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-1 flex items-center justify-between gap-3">
+    <button
+      type="button"
+      id="brandHomeBtn"
+      class="inline-flex items-center gap-2 text-left group cursor-pointer focus:outline-none"
+      title="Kembali ke Slide 1"
+    >
+      <span class="w-2 h-2 rounded-full bg-navy group-hover:scale-125 transition-transform"></span>
+      <span class="font-serif italic text-xs sm:text-sm text-slate-600 group-hover:text-navy-dark transition-colors">
+        English Morning — Pondok Inspirasi
+      </span>
+    </button>
+
+    <div class="flex items-center gap-2">
+      <!-- Active Recall Toggle: Blur Formulas -->
+      <button
+        id="toggleFormulaBtn"
+        type="button"
+        title="Sembunyikan/tampilkan rumus untuk latihan mandiri"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/90 hover:bg-white text-slate-700 border border-slate-200/90 shadow-xs transition-all cursor-pointer"
+      >
+        <span id="formulaEyeIcon">👁️</span>
+        <span class="hidden sm:inline" id="formulaToggleLabel">Mode Uji Rumus</span>
+      </button>
+
+      <!-- Overview Grid Trigger -->
+      <button
+        id="openOverviewBtn"
+        type="button"
+        title="Lihat semua slide (Tekan G)"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/90 hover:bg-white text-slate-700 border border-slate-200/90 shadow-xs transition-all cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 text-navy" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span>Semua Slide</span>
+        <kbd class="hidden md:inline-block ml-0.5 px-1.5 py-0.2 bg-slate-100 text-slate-500 rounded font-mono text-[10px] border border-slate-200">G</kbd>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Presentation Stage -->
+  <main id="deckStage" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-28 sm:pb-24 flex flex-col justify-center">
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 1: TITLE SLIDE                                      -->
+    <!-- ========================================================= -->
+    <section class="slide active dir-next flex-col items-center justify-center text-center my-auto py-6 sm:py-10" data-title="Intro">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-navy-border text-slate-700 text-xs sm:text-sm font-semibold mb-7 shadow-xs">
+        <span>Panduan Bahasa Inggris Praktis</span>
+        <span class="text-navy">•</span>
+        <span class="text-navy">Zero Academic Jargon</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 max-w-4xl leading-[1.1] mb-6">
+        Mastering English <span class="italic font-semibold text-navy">Verbs & 16 Tenses</span>
+      </h1>
+
+      <p class="text-base sm:text-xl lg:text-2xl text-slate-600 font-normal max-w-3xl mb-11 leading-relaxed">
+        Panduan Praktis untuk Pemula Indonesia — <span class="text-slate-900 font-semibold underline decoration-blue-400 decoration-2 underline-offset-4">Paham Logikanya, Bukan Hafalan Mati!</span>
+      </p>
+
+      <!-- Highlights Pills -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-4xl mb-11">
+        <div class="editorial-card border border-slate-200/90 rounded-2xl p-4 flex items-center gap-3.5 text-left hover:-translate-y-0.5">
+          <span class="w-10 h-10 rounded-xl bg-navy-soft border border-navy-border text-navy font-serif font-bold text-lg flex items-center justify-center shrink-0">5</span>
+          <span class="text-sm font-semibold text-slate-800 leading-snug">Bentuk Kata Kerja (Verbs)</span>
+        </div>
+        <div class="editorial-card border border-slate-200/90 rounded-2xl p-4 flex items-center gap-3.5 text-left hover:-translate-y-0.5">
+          <span class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 font-bold flex items-center justify-center shrink-0">⚡</span>
+          <span class="text-sm font-semibold text-slate-800 leading-snug">Logika Time + Action State</span>
+        </div>
+        <div class="editorial-card border border-slate-200/90 rounded-2xl p-4 flex items-center gap-3.5 text-left hover:-translate-y-0.5">
+          <span class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 font-serif font-bold text-lg flex items-center justify-center shrink-0">16</span>
+          <span class="text-sm font-semibold text-slate-800 leading-snug">Tenses Lengkap & Konteks</span>
+        </div>
+        <div class="editorial-card border border-slate-200/90 rounded-2xl p-4 flex items-center gap-3.5 text-left hover:-translate-y-0.5">
+          <span class="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-800 font-bold flex items-center justify-center shrink-0">🎯</span>
+          <span class="text-sm font-semibold text-slate-800 leading-snug">Jebakan Umum & Tips</span>
+        </div>
+      </div>
+
+      <!-- Navigation Hint -->
+      <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-navy-dark text-slate-100 text-xs sm:text-sm font-medium shadow-md">
+        <span>⌨️</span>
+        <span>Tekan tombol panah <kbd class="px-2 py-0.5 bg-blue-950 border border-blue-800 rounded-md text-sky-200 font-mono text-xs">←</kbd> / <kbd class="px-2 py-0.5 bg-blue-950 border border-blue-800 rounded-md text-sky-200 font-mono text-xs">→</kbd> di keyboard atau klik tombol navigasi di bawah.</span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 2: THE BIG PICTURE                                  -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-3" data-title="Big Picture">
+      <div class="mb-6">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-navy bg-navy-soft px-3.5 py-1 rounded-full border border-navy-border">Slide 02 • Konsep Dasar</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 mt-2.5 tracking-tight">The Big Picture — Kenapa Grammar Itu Penting?</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-4xl pl-3.5 border-l-2 border-navy/50">
+          Di Bahasa Indonesia, kata kerja <strong>tidak berubah</strong> (<em>"Saya makan kemarin / sekarang / besok"</em>). Di Bahasa Inggris, <strong>Verb (kata kerja) berubah bentuk</strong> untuk memberi <strong>2 sinyal sekaligus</strong>:
+        </p>
+      </div>
+
+      <!-- Two Pillars: TIME & ACTION STATE -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+        <!-- Pillar 1: TIME -->
+        <div class="editorial-card rounded-2xl border border-slate-200/90 p-5 sm:p-6">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-navy text-white font-serif font-bold flex items-center justify-center text-lg shadow-xs">1</div>
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900">TIME (Kapan Kejadiannya?)</h3>
+              <p class="text-xs text-slate-500">4 Dimensi Waktu dalam Bahasa Inggris</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-emerald-50/75 border border-emerald-200/80">
+              <div class="font-bold text-emerald-950 text-sm">🟢 Present</div>
+              <div class="text-xs text-emerald-800 mt-1">Masa Sekarang / Fakta saat ini</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/75 border border-amber-200/80">
+              <div class="font-bold text-amber-950 text-sm">🟠 Past</div>
+              <div class="text-xs text-amber-800 mt-1">Masa Lampau / Sudah lewat</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sky-50/75 border border-sky-200/80">
+              <div class="font-bold text-sky-950 text-sm">🔵 Future</div>
+              <div class="text-xs text-sky-800 mt-1">Masa Depan / Nanti</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-indigo-50/75 border border-indigo-200/80">
+              <div class="font-bold text-indigo-950 text-sm">🟣 Past Future</div>
+              <div class="text-xs text-indigo-800 mt-1">Rencana / Pengandaian di Masa Lalu</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 2: ACTION STATE -->
+        <div class="editorial-card rounded-2xl border border-slate-200/90 p-5 sm:p-6">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-navy-dark text-slate-50 font-serif font-bold flex items-center justify-center text-lg shadow-xs">2</div>
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900">ACTION STATE (Bagaimana Kondisi Aksinya?)</h3>
+              <p class="text-xs text-slate-500">4 Status Aktivitas pada Titik Waktu Tersebut</p>
+            </div>
+          </div>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/95 border border-slate-200/80">
+              <span class="font-mono font-bold text-navy bg-navy-soft border border-navy-border px-2 py-0.5 rounded-md text-xs shrink-0 mt-0.5">Simple</span>
+              <span class="text-slate-700">Fakta umum / kebiasaan / kejadian biasa.</span>
+            </li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/95 border border-slate-200/80">
+              <span class="font-mono font-bold text-navy bg-navy-soft border border-navy-border px-2 py-0.5 rounded-md text-xs shrink-0 mt-0.5">Continuous</span>
+              <span class="text-slate-700">Sedang berlangsung (<em>in progress</em>).</span>
+            </li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/95 border border-slate-200/80">
+              <span class="font-mono font-bold text-navy bg-navy-soft border border-navy-border px-2 py-0.5 rounded-md text-xs shrink-0 mt-0.5">Perfect</span>
+              <span class="text-slate-700">Sudah selesai / ada hasil atau dampak sampai titik waktu tertentu.</span>
+            </li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/95 border border-slate-200/80">
+              <span class="font-mono font-bold text-navy bg-navy-soft border border-navy-border px-2 py-0.5 rounded-md text-xs shrink-0 mt-0.5">Perf. Cont.</span>
+              <span class="text-slate-700">Sudah berjalan sekian lama (durasi) & masih berlanjut.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Visual Equation Box -->
+      <div class="bg-gradient-to-r from-navy-dark via-navy to-blue-900 rounded-2xl p-5 sm:p-6 text-slate-50 shadow-lg border border-blue-900/60 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 font-mono text-base sm:text-lg font-bold">
+          <span class="px-3.5 py-1.5 bg-white/10 rounded-xl border border-white/20 text-white">4 Times</span>
+          <span class="text-blue-200">×</span>
+          <span class="px-3.5 py-1.5 bg-white/10 rounded-xl border border-white/20 text-white">4 Action States</span>
+          <span class="text-blue-200">=</span>
+          <span class="px-4 py-1.5 bg-sky-300 text-navy-dark rounded-xl shadow-sm">16 Tenses</span>
+        </div>
+        <p class="font-serif italic text-sm sm:text-base text-sky-100 text-center md:text-right">
+          💡 <em>"Bukan 16 rumus acak, tapi 16 kombinasi logis!"</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 3: MEET THE VERB FAMILY                             -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-3" data-title="Verbs 1-3">
+      <div class="mb-5">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-navy bg-navy-soft px-3.5 py-1 rounded-full border border-navy-border">Slide 03 • Fondasi Kata Kerja</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 mt-2.5 tracking-tight">Meet the Verb Family (V1, V2, V3, V-ing, V-s/es)</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1.5">Setiap kata kerja bahasa Inggris punya 5 "kostum" sesuai situasi kalimatnya:</p>
+      </div>
+
+      <div class="editorial-card rounded-2xl border border-slate-200/90 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-navy-dark text-slate-100 text-xs uppercase tracking-widest">
+                <th class="py-3.5 px-4 sm:px-6 font-bold">Bentuk Verb</th>
+                <th class="py-3.5 px-4 sm:px-6 font-bold">Fungsi Utama & Aturan Pakai</th>
+                <th class="py-3.5 px-4 sm:px-6 font-bold">Contoh Kata</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200/80 text-sm sm:text-base">
+              <tr class="hover:bg-blue-50/40 transition-colors">
+                <td class="py-3.5 px-4 sm:px-6 align-top">
+                  <span class="inline-block font-mono font-bold text-navy bg-navy-soft border border-navy-border px-2.5 py-1 rounded-lg text-xs sm:text-sm">V1 (Base Form)</span>
+                  <div class="text-xs text-slate-400 mt-1">Infinitive</div>
+                </td>
+                <td class="py-3.5 px-4 sm:px-6 text-slate-700 leading-relaxed">
+                  Bentuk dasar. Dipakai untuk rutinitas/fakta (<em>Simple Present</em>) & setelah <em>to / modals</em> (<em>can, will, must</em>).
+                </td>
+                <td class="py-3.5 px-4 sm:px-6 font-mono font-semibold text-slate-900 whitespace-nowrap">
+                  eat, go, work
+                </td>
+              </tr>
+
+              <tr class="hover:bg-blue-50/40 transition-colors">
+                <td class="py-3.5 px-4 sm:px-6 align-top">
+                  <span class="inline-block font-mono font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg text-xs sm:text-sm">V-s / es</span>
+                  <div class="text-xs text-slate-400 mt-1">3rd Person Singular</div>
+                </td>
+                <td class="py-3.5 px-4 sm:px-6 text-slate-700 leading-relaxed">
+                  Khusus subjek tunggal (<strong>He, She, It, Budi</strong>) di kalimat positif <em>Simple Present</em>.
+                </td>
+                <td class="py-3.5 px-4 sm:px-6 font-mono font-semibold text-slate-900 whitespace-nowrap">
+                  eats, goes, works
+                </td>
+              </tr>
+
+              <tr class="hover:bg-blue-50/40 transition-colors">
+                <td class="py-3.5 px-4 sm:px-6 align-top">
+                  <span class="inline-block font-mono font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg text-xs sm:text-sm">V2 (Simple Past)</span>
+                  <div class="text-xs text-slate-400 mt-1">Past Form</div>
+                </td>
+                <td class="py-3.5 px-4 sm:px-6 text-slate-700 leading-relaxed">
+                  Khusus kejadian yang <strong>sudah selesai</strong> di masa lampau (<em>Simple Past</em>). <strong>Berdiri sendiri</strong> tanpa <em>have/was</em>.
+                </td>
+                <td class="py-3.5 px-4 sm:px-6 font-mono font-semibold text-slate-900 whitespace-nowrap">
+                  ate, went, worked
+                </td>
+              </tr>
+
+              <tr class="hover:bg-blue-50/40 transition-colors">
+                <td class="py-3.5 px-4 sm:px-6 align-top">
+                  <span class="inline-block font-mono font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg text-xs sm:text-sm">V3 (Past Participle)</span>
+                  <div class="text-xs text-slate-400 mt-1">Bentuk "Sudah / Di-"</div>
+                </td>
+                <td class="py-3.5 px-4 sm:px-6 text-slate-700 leading-relaxed">
+                  Tidak bisa berdiri sendiri! Wajib ditemani <strong>have/has/had</strong> (Perfect) atau <strong>to be</strong> (Kalimat Pasif).
+                </td>
+                <td class="py-3.5 px-4 sm:px-6 font-mono font-semibold text-slate-900 whitespace-nowrap">
+                  eaten, gone, worked
+                </td>
+              </tr>
+
+              <tr class="hover:bg-blue-50/40 transition-colors">
+                <td class="py-3.5 px-4 sm:px-6 align-top">
+                  <span class="inline-block font-mono font-bold text-sky-800 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-lg text-xs sm:text-sm">V-ing</span>
+                  <div class="text-xs text-slate-400 mt-1">Present Participle</div>
+                </td>
+                <td class="py-3.5 px-4 sm:px-6 text-slate-700 leading-relaxed">
+                  Bentuk "sedang". Dipakai untuk Continuous (<em>am/is/are/was/were + V-ing</em>) atau sebagai kata benda (<em>Gerund</em>).
+                </td>
+                <td class="py-3.5 px-4 sm:px-6 font-mono font-semibold text-slate-900 whitespace-nowrap">
+                  eating, going, working
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 4: REGULAR VS. IRREGULAR VERBS                      -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-3" data-title="Regular/Irregular">
+      <div class="mb-5">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-navy bg-navy-soft px-3.5 py-1 rounded-full border border-navy-border">Slide 04 • Perubahan V1 → V2 → V3</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 mt-2.5 tracking-tight">Regular vs. Irregular Verbs</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1.5">Bagaimana cara mengubah V1 menjadi V2 dan V3? Ada dua kubu kata kerja:</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Column 1: Regular Verbs -->
+        <div class="editorial-card rounded-2xl border border-sky-200/90 border-t-4 border-t-navy p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-navy-soft border border-navy-border text-navy text-xs font-bold uppercase tracking-wide">Kubu 1 • Mudah Ditebak</span>
+              <span class="font-mono text-xs font-bold text-navy bg-navy-soft px-2.5 py-0.5 rounded-md">+ -d / -ed</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mb-2">Regular Verbs (Beraturan)</h3>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+              Tinggal tambahkan akhiran <strong>-d</strong> atau <strong>-ed</strong> di belakang V1. Kabar baiknya: <strong>V2 dan V3 selalu kembar!</strong>
+            </p>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-blue-50/50 border border-blue-200/70">
+                <span class="font-mono font-bold text-slate-900 text-sm sm:text-base">work → worked → worked</span>
+                <span class="text-xs font-semibold text-navy bg-white px-2.5 py-1 rounded-lg border border-blue-200/80 shadow-2xs">bekerja</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-blue-50/50 border border-blue-200/70">
+                <span class="font-mono font-bold text-slate-900 text-sm sm:text-base">study → studied → studied</span>
+                <span class="text-xs font-semibold text-navy bg-white px-2.5 py-1 rounded-lg border border-blue-200/80 shadow-2xs">belajar</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-blue-50/50 border border-blue-200/70">
+                <span class="font-mono font-bold text-slate-900 text-sm sm:text-base">watch → watched → watched</span>
+                <span class="text-xs font-semibold text-navy bg-white px-2.5 py-1 rounded-lg border border-blue-200/80 shadow-2xs">menonton</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-blue-50/50 border border-blue-200/70">
+                <span class="font-mono font-bold text-slate-900 text-sm sm:text-base">decide → decided → decided</span>
+                <span class="text-xs font-semibold text-navy bg-white px-2.5 py-1 rounded-lg border border-blue-200/80 shadow-2xs">memutuskan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 p-3.5 rounded-xl bg-slate-100/90 border border-slate-200/80 text-xs text-slate-700">
+            ✨ <strong>Fun Fact:</strong> Lebih dari 90% kata kerja di bahasa Inggris adalah Regular Verbs!
+          </div>
+        </div>
+
+        <!-- Column 2: Irregular Verbs -->
+        <div class="editorial-card rounded-2xl border border-amber-200/90 border-t-4 border-t-amber-500 p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-wide">Kubu 2 • Wajib Kenalan</span>
+              <span class="font-mono text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md">High-Frequency</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mb-2">Irregular Verbs (Tidak Beraturan)</h3>
+            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+              Tidak pakai <em>-ed</em>, tapi punya <strong>3 pola kelompok</strong> biar gampang diingat:
+            </p>
+
+            <div class="space-y-3 text-sm">
+              <!-- Pola A-B-C -->
+              <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200/70">
+                <div class="font-bold text-amber-950 text-xs uppercase tracking-wider mb-1.5">1. Pola A - B - C (Semua Beda)</div>
+                <ul class="space-y-1 font-mono text-xs sm:text-sm text-slate-800">
+                  <li>• <strong>go → went → gone</strong> <span class="font-sans text-slate-500">(pergi)</span></li>
+                  <li>• <strong>eat → ate → eaten</strong> <span class="font-sans text-slate-500">(makan)</span></li>
+                  <li>• <strong>write → wrote → written</strong> <span class="font-sans text-slate-500">(menulis)</span></li>
+                  <li>• <strong>take → took → taken</strong> <span class="font-sans text-slate-500">(mengambil)</span></li>
+                </ul>
+              </div>
+
+              <!-- Pola A-B-B -->
+              <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200/70">
+                <div class="font-bold text-amber-950 text-xs uppercase tracking-wider mb-1.5">2. Pola A - B - B (V2 & V3 Sama)</div>
+                <ul class="space-y-1 font-mono text-xs sm:text-sm text-slate-800">
+                  <li>• <strong>buy → bought → bought</strong> <span class="font-sans text-slate-500">(membeli)</span></li>
+                  <li>• <strong>make → made → made</strong> <span class="font-sans text-slate-500">(membuat)</span></li>
+                  <li>• <strong>send → sent → sent</strong> <span class="font-sans text-slate-500">(mengirim)</span></li>
+                </ul>
+              </div>
+
+              <!-- Pola A-A-A -->
+              <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200/70">
+                <div class="font-bold text-amber-950 text-xs uppercase tracking-wider mb-1.5">3. Pola A - A - A (Tetap Sama)</div>
+                <ul class="space-y-1 font-mono text-xs sm:text-sm text-slate-800">
+                  <li>• <strong>cut → cut → cut</strong> <span class="font-sans text-slate-500">(memotong)</span>  |  <strong>put → put → put</strong> <span class="font-sans text-slate-500">(meletakkan)</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 5: GROUP 1 - PRESENT TENSES (1-4)                   -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-2" data-title="Present 4">
+      <div class="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Slide 05 • Group 1 (Tenses 1–4)</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2 tracking-tight">PRESENT TENSES — Masa Sekarang</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-medium text-emerald-950 bg-emerald-50/90 border border-emerald-200/90 px-3.5 py-2 rounded-xl">
+          🟢 Fokus: Fakta saat ini, aktivitas sekarang, atau hasil yang terasa sekarang.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 1. Simple Present -->
+        <article class="editorial-card rounded-2xl border border-emerald-200/90 border-l-4 border-l-emerald-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">1. Simple Present</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900 px-2.5 py-1 rounded-lg">S + V1 (s/es) | S + do/does + not + V1</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-emerald-800">Fungsi:</strong> Kebiasaan rutin, fakta umum, jadwal tetap.
+            </p>
+            <div class="p-3 rounded-xl bg-emerald-50/55 border-l-2 border-emerald-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"I <span class="text-emerald-700 underline decoration-2 underline-offset-2">drink</span> iced coffee every morning before work."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Saya minum es kopi setiap pagi sebelum kerja.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Pakai V1 karena ini rutinitas harian (<em>every morning</em>), bukan aksi yang cuma terjadi detik ini.
+          </p>
+        </article>
+
+        <!-- 2. Present Continuous -->
+        <article class="editorial-card rounded-2xl border border-emerald-200/90 border-l-4 border-l-emerald-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">2. Present Continuous</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900 px-2.5 py-1 rounded-lg">S + am/is/are + V-ing</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-emerald-800">Fungsi:</strong> Aksi yang <strong>sedang berlangsung persis sekarang</strong> atau tren sementara.
+            </p>
+            <div class="p-3 rounded-xl bg-emerald-50/55 border-l-2 border-emerald-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"Shh, Rina <span class="text-emerald-700 underline decoration-2 underline-offset-2">is presenting</span> her report to the boss right now."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Ssst, Rina sedang mempresentasikan laporannya ke bos sekarang.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Wajib pakai <em>is + V-ing</em> karena kejadiannya masih berjalan saat kalimat diucapkan (<em>right now</em>).
+          </p>
+        </article>
+
+        <!-- 3. Present Perfect -->
+        <article class="editorial-card rounded-2xl border border-emerald-200/90 border-l-4 border-l-emerald-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">3. Present Perfect</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900 px-2.5 py-1 rounded-lg">S + have/has + V3</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-emerald-800">Fungsi:</strong> Aksi lampau yang <strong>waktunya tidak spesifik</strong>, pengalaman hidup, atau sudah selesai & <strong>hasilnya terasa sekarang</strong>.
+            </p>
+            <div class="p-3 rounded-xl bg-emerald-50/55 border-l-2 border-emerald-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"I <span class="text-emerald-700 underline decoration-2 underline-offset-2">have finished</span> my assignment, so I can hang out tonight."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Saya sudah menyelesaikan tugas saya, jadi malam ini bisa nongkrong.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Pakai <em>have + V3</em> karena fokusnya pada status "tugas sudah beres sekarang", bukan kapan tepatnya dikerjakan.
+          </p>
+        </article>
+
+        <!-- 4. Present Perfect Continuous -->
+        <article class="editorial-card rounded-2xl border border-emerald-200/90 border-l-4 border-l-emerald-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">4. Present Perfect Continuous</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900 px-2.5 py-1 rounded-lg">S + have/has + been + V-ing</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-emerald-800">Fungsi:</strong> Aksi yang dimulai di masa lalu, <strong>masih berlangsung sampai sekarang</strong>, dan menonjolkan <strong>durasi</strong>.
+            </p>
+            <div class="p-3 rounded-xl bg-emerald-50/55 border-l-2 border-emerald-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"We <span class="text-emerald-700 underline decoration-2 underline-offset-2">have been waiting</span> for the Grab driver for 20 minutes."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Kami sudah menunggu driver Grab selama 20 menit [dan masih menunggu].)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Wajib pakai <em>have been + V-ing</em> karena menekankan durasi (<em>for 20 minutes</em>) dan drivernya belum juga datang sampai detik ini.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 6: GROUP 2 - PAST TENSES (5-8)                      -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-2" data-title="Past 4">
+      <div class="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">Slide 06 • Group 2 (Tenses 5–8)</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2 tracking-tight">PAST TENSES — Masa Lampau</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-medium text-amber-950 bg-amber-50/90 border border-amber-200/90 px-3.5 py-2 rounded-xl">
+          🟠 Fokus: Cerita masa lalu yang waktunya sudah berlalu dan selesai.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 5. Simple Past -->
+        <article class="editorial-card rounded-2xl border border-amber-200/90 border-l-4 border-l-amber-500 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">5. Simple Past</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-amber-50 border border-amber-200 text-amber-900 px-2.5 py-1 rounded-lg">S + V2 | S + did + not + V1</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-amber-800">Fungsi:</strong> Kejadian yang <strong>sudah selesai</strong> di waktu lampau yang <strong>jelas/spesifik</strong>.
+            </p>
+            <div class="p-3 rounded-xl bg-amber-50/55 border-l-2 border-amber-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"I <span class="text-amber-700 underline decoration-2 underline-offset-2">bought</span> this laptop in Jakarta last year."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Saya membeli laptop ini di Jakarta tahun lalu.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Wajib pakai V2 (<em>bought</em>) karena ada penanda waktu lampau yang spesifik dan sudah lewat (<em>last year</em>).
+          </p>
+        </article>
+
+        <!-- 6. Past Continuous -->
+        <article class="editorial-card rounded-2xl border border-amber-200/90 border-l-4 border-l-amber-500 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">6. Past Continuous</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-amber-50 border border-amber-200 text-amber-900 px-2.5 py-1 rounded-lg">S + was/were + V-ing</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-amber-800">Fungsi:</strong> Aksi yang <strong>sedang berlangsung di titik waktu tertentu di masa lalu</strong> (sering terpotong kejadian lain).
+            </p>
+            <div class="p-3 rounded-xl bg-amber-50/55 border-l-2 border-amber-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"I <span class="text-amber-700 underline decoration-2 underline-offset-2">was taking</span> a shower when you called me last night."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Saya sedang mandi ketika kamu menelepon saya tadi malam.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Mandi adalah aksi berdurasi yang sedang berjalan di masa lalu (<em>was taking</em>), lalu terinterupsi telepon (<em>called</em> - Simple Past).
+          </p>
+        </article>
+
+        <!-- 7. Past Perfect -->
+        <article class="editorial-card rounded-2xl border border-amber-200/90 border-l-4 border-l-amber-500 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">7. Past Perfect</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-amber-50 border border-amber-200 text-amber-900 px-2.5 py-1 rounded-lg">S + had + V3</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-amber-800">Fungsi:</strong> Aksi yang <strong>sudah lebih dulu selesai</strong> sebelum kejadian lampau lainnya terjadi ("lampau dari lampau").
+            </p>
+            <div class="p-3 rounded-xl bg-amber-50/55 border-l-2 border-amber-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"When I arrived at the station, the train <span class="text-amber-700 underline decoration-2 underline-offset-2">had left</span>."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Ketika saya tiba di stasiun, keretanya sudah berangkat.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Ada dua kejadian lampau: kereta berangkat duluan (<em>had left</em>), baru saya tiba (<em>arrived</em>). <em>Had + V3</em> memperjelas urutan.
+          </p>
+        </article>
+
+        <!-- 8. Past Perfect Continuous -->
+        <article class="editorial-card rounded-2xl border border-amber-200/90 border-l-4 border-l-amber-500 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">8. Past Perfect Continuous</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-amber-50 border border-amber-200 text-amber-900 px-2.5 py-1 rounded-lg">S + had + been + V-ing</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-amber-800">Fungsi:</strong> Aksi yang <strong>sudah berlangsung selama durasi tertentu di masa lalu</strong> sebelum kejadian lampau lain memotongnya.
+            </p>
+            <div class="p-3 rounded-xl bg-amber-50/55 border-l-2 border-amber-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"She <span class="text-amber-700 underline decoration-2 underline-offset-2">had been studying</span> for three hours before the Wi-Fi died."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Dia sudah belajar selama tiga jam sebelum Wi-Fi-nya mati.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Menekankan durasi proses belajar (<em>for three hours</em>) yang terus berjalan di masa lalu hingga akhirnya terhenti saat Wi-Fi mati.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 7: GROUP 3 - FUTURE TENSES (9-12)                   -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-2" data-title="Future 4">
+      <div class="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-800 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">Slide 07 • Group 3 (Tenses 9–12)</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2 tracking-tight">FUTURE TENSES — Masa Depan</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-medium text-sky-950 bg-sky-50/90 border border-sky-200/90 px-3.5 py-2 rounded-xl">
+          🔵 Fokus: Rencana, prediksi, janji, atau target pencapaian di masa depan.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 9. Simple Future -->
+        <article class="editorial-card rounded-2xl border border-sky-200/90 border-l-4 border-l-sky-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">9. Simple Future</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-sky-50 border border-sky-200 text-sky-900 px-2.5 py-1 rounded-lg">S + will + V1 (atau am/is/are + going to + V1)</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-sky-800">Fungsi:</strong> Keputusan spontan saat bicara, prediksi, janji, atau rencana masa depan.
+            </p>
+            <div class="p-3 rounded-xl bg-sky-50/55 border-l-2 border-sky-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"It's raining! I <span class="text-sky-700 underline decoration-2 underline-offset-2">will order</span> a taxi for us."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Hujan! Saya akan pesankan taksi untuk kita.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Pakai <em>will + V1</em> karena keputusan memesan taksi dibuat spontan detik itu juga saat melihat hujan.
+          </p>
+        </article>
+
+        <!-- 10. Future Continuous -->
+        <article class="editorial-card rounded-2xl border border-sky-200/90 border-l-4 border-l-sky-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">10. Future Continuous</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-sky-50 border border-sky-200 text-sky-900 px-2.5 py-1 rounded-lg">S + will + be + V-ing</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-sky-800">Fungsi:</strong> Aksi yang <strong>akan sedang berlangsung</strong> di titik waktu spesifik di masa depan.
+            </p>
+            <div class="p-3 rounded-xl bg-sky-50/55 border-l-2 border-sky-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"Don't call me at 8 PM tonight; I <span class="text-sky-700 underline decoration-2 underline-offset-2">will be driving</span> home."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Jangan telepon saya jam 8 malam nanti; saya akan sedang menyetir pulang.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Jam 8 malam nanti kamu berada di tengah-tengah proses menyetir, bukan baru mulai atau sudah selesai.
+          </p>
+        </article>
+
+        <!-- 11. Future Perfect -->
+        <article class="editorial-card rounded-2xl border border-sky-200/90 border-l-4 border-l-sky-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">11. Future Perfect</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-sky-50 border border-sky-200 text-sky-900 px-2.5 py-1 rounded-lg">S + will + have + V3</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-sky-800">Fungsi:</strong> Aksi yang <strong>akan sudah selesai</strong> sebelum batas waktu (deadline) tertentu di masa depan.
+            </p>
+            <div class="p-3 rounded-xl bg-sky-50/55 border-l-2 border-sky-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"By next Friday, I <span class="text-sky-700 underline decoration-2 underline-offset-2">will have finished</span> this project."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Menjelang Jumat depan, saya akan sudah menyelesaikan proyek ini.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Ada target deadline (<em>By next Friday</em>). Fokusnya adalah pada titik waktu tersebut, proyeknya sudah beres total.
+          </p>
+        </article>
+
+        <!-- 12. Future Perfect Continuous -->
+        <article class="editorial-card rounded-2xl border border-sky-200/90 border-l-4 border-l-sky-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">12. Future Perfect Continuous</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-sky-50 border border-sky-200 text-sky-900 px-2.5 py-1 rounded-lg">S + will + have + been + V-ing</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-sky-800">Fungsi:</strong> Menekankan <strong>total durasi</strong> sebuah aksi yang akan sudah berjalan hingga titik waktu tertentu di masa depan.
+            </p>
+            <div class="p-3 rounded-xl bg-sky-50/55 border-l-2 border-sky-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"By December, we <span class="text-sky-700 underline decoration-2 underline-offset-2">will have been living</span> in Bandung for five years."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Menjelang Desember nanti, kami akan sudah tinggal di Bandung selama lima tahun.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Wajib pakai bentuk ini karena menghitung akumulasi durasi (<em>for five years</em>) hingga patokan waktu masa depan (<em>By December</em>).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 8: GROUP 4 - PAST FUTURE TENSES (13-16)             -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-2" data-title="Past Future 4">
+      <div class="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">Slide 08 • Group 4 (Tenses 13–16)</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2 tracking-tight">PAST FUTURE TENSES — Rencana/Pengandaian di Masa Lalu</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-medium text-indigo-950 bg-indigo-50/90 border border-indigo-200/90 px-3.5 py-2 rounded-xl max-w-md">
+          🟣 Dipakai untuk <strong>rencana masa depan yang diucapkan di masa lalu</strong> (<em>"katanya dulu mau..."</em>) atau <strong>kalimat pengandaian (<em>If</em>)</strong>.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 13. Simple Past Future -->
+        <article class="editorial-card rounded-2xl border border-indigo-200/90 border-l-4 border-l-indigo-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">13. Simple Past Future</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-indigo-50 border border-indigo-200 text-indigo-900 px-2.5 py-1 rounded-lg">S + would + V1</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-indigo-800">Fungsi:</strong> Rencana/janji yang dibuat dari sudut pandang masa lalu, atau pengandaian (<em>If</em> tipe 2).
+            </p>
+            <div class="p-3 rounded-xl bg-indigo-50/55 border-l-2 border-indigo-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"Dina said she <span class="text-indigo-700 underline decoration-2 underline-offset-2">would treat</span> us to lunch yesterday."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Dina bilang kemarin dia akan mentraktir kami makan siang.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Rencana traktir itu diucapkan di masa lalu (<em>Dina said</em>), sehingga <em>will</em> berubah mundur menjadi <em>would</em>.
+          </p>
+        </article>
+
+        <!-- 14. Past Future Continuous -->
+        <article class="editorial-card rounded-2xl border border-indigo-200/90 border-l-4 border-l-indigo-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">14. Past Future Continuous</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-indigo-50 border border-indigo-200 text-indigo-900 px-2.5 py-1 rounded-lg">S + would + be + V-ing</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-indigo-800">Fungsi:</strong> Aksi yang <strong>seharusnya sedang berlangsung</strong> di waktu tertentu menurut rencana di masa lalu.
+            </p>
+            <div class="p-3 rounded-xl bg-indigo-50/55 border-l-2 border-indigo-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"I thought I <span class="text-indigo-700 underline decoration-2 underline-offset-2">would be relaxing</span> at the beach today, not working!"</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Saya kira saya akan sedang bersantai di pantai hari ini, bukan malah kerja!)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Membayangkan aktivitas yang sedang berjalan sekarang berdasarkan ekspektasi masa lalu (<em>I thought</em>), padahal realitanya beda.
+          </p>
+        </article>
+
+        <!-- 15. Past Future Perfect -->
+        <article class="editorial-card rounded-2xl border border-indigo-200/90 border-l-4 border-l-indigo-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">15. Past Future Perfect</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-indigo-50 border border-indigo-200 text-indigo-900 px-2.5 py-1 rounded-lg">S + would + have + V3</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-indigo-800">Fungsi:</strong> Pengandaian masa lalu yang <strong>tidak terjadi</strong> (<em>If</em> tipe 3 — "seandainya dulu..., pasti sudah...").
+            </p>
+            <div class="p-3 rounded-xl bg-indigo-50/55 border-l-2 border-indigo-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"If I had woken up earlier, I <span class="text-indigo-700 underline decoration-2 underline-offset-2">would have caught</span> the bus."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Seandainya tadi saya bangun lebih pagi, saya pasti sudah mengejar busnya.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Faktanya telat bangun dan ketinggalan bus. <em>Would have + V3</em> dipakai untuk membayangkan hasil berbeda dari masa lalu.
+          </p>
+        </article>
+
+        <!-- 16. Past Future Perfect Continuous -->
+        <article class="editorial-card rounded-2xl border border-indigo-200/90 border-l-4 border-l-indigo-600 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">16. Past Future Perfect Continuous</h3>
+              <code class="formula-chip text-xs font-mono font-semibold bg-indigo-50 border border-indigo-200 text-indigo-900 px-2.5 py-1 rounded-lg">S + would + have + been + V-ing</code>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">
+              <strong class="text-indigo-800">Fungsi:</strong> Membayangkan <strong>durasi aksi yang seharusnya sudah berjalan</strong> di masa lalu seandainya kondisi tertentu terpenuhi.
+            </p>
+            <div class="p-3 rounded-xl bg-indigo-50/55 border-l-2 border-indigo-500 mb-3">
+              <p class="text-sm font-semibold text-slate-900">"If he hadn't resigned, he <span class="text-indigo-700 underline decoration-2 underline-offset-2">would have been working</span> here for 10 years."</p>
+              <p class="text-xs text-slate-500 italic mt-1">(Seandainya dia tidak resign, dia akan sudah bekerja di sini selama 10 tahun.)</p>
+            </div>
+          </div>
+          <p class="mt-auto text-xs text-slate-600 bg-slate-50/95 p-2.5 rounded-xl border border-slate-200/70">
+            <strong class="text-slate-800">💡 Kenapa Tense Ini?:</strong> Menghitung durasi (<em>for 10 years</em>) dari skenario masa lalu yang batal terjadi karena dia sudah resign.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 9: COMMON TRAPS & CONFUSING PAIRS                   -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-3" data-title="Common Traps">
+      <div class="mb-5">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-rose-800 bg-rose-50 px-3.5 py-1 rounded-full border border-rose-200">Slide 09 • Hati-Hati Ketukar!</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 mt-2.5 tracking-tight">Common Traps & Confusing Pairs (Jebakan Paling Sering!)</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1.5">Empat pasangan yang paling sering bikin orang Indonesia ragu saat menulis atau bicara:</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Trap 1 -->
+        <div class="editorial-card rounded-2xl border border-slate-200/90 p-5">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-serif font-bold text-sm flex items-center justify-center">1</span>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">Simple Past vs. Present Perfect</h3>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200/80">
+              <div class="font-bold text-amber-950">Simple Past (V2) → Waktu spesifik & sudah lewat</div>
+              <div class="text-slate-500 text-xs mb-1">(<em>yesterday, in 2022, 2 hours ago</em>)</div>
+              <p class="font-semibold text-slate-900">→ "I <span class="text-amber-700 underline decoration-2">ate</span> nasi goreng <strong>this morning</strong>."</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
+              <div class="font-bold text-emerald-950">Present Perfect (have/has V3) → Waktu tidak disebut / relevan sekarang</div>
+              <div class="text-slate-500 text-xs mb-1">(<em>already, yet, ever, since</em>)</div>
+              <p class="font-semibold text-slate-900">→ "I <span class="text-emerald-700 underline decoration-2">have eaten</span> nasi goreng, so I'm full now."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trap 2 -->
+        <div class="editorial-card rounded-2xl border border-slate-200/90 p-5">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-serif font-bold text-sm flex items-center justify-center">2</span>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">Will vs. Going to</h3>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-sky-50/60 border border-sky-200/80">
+              <div class="font-bold text-sky-950">Will → Keputusan spontan saat ngomong / janji</div>
+              <p class="font-semibold text-slate-900 mt-1">→ "Phone is ringing. I <span class="text-sky-700 underline decoration-2">will</span> answer it!"</p>
+            </div>
+            <div class="p-3 rounded-xl bg-navy-soft/80 border border-navy-border">
+              <div class="font-bold text-navy">Going to → Sudah direncanakan sebelumnya / ada bukti kuat</div>
+              <p class="font-semibold text-slate-900 mt-1">→ "I bought the tickets. I <span class="text-navy underline decoration-2">am going to</span> watch the concert."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trap 3 -->
+        <div class="editorial-card rounded-2xl border border-slate-200/90 p-5">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-serif font-bold text-sm flex items-center justify-center">3</span>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">V2 vs. V3 (Sering Ketukar!)</h3>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-slate-800">V2 → Berdiri sendiri tanpa <em>have/has/had/be</em></div>
+              <p class="font-semibold text-slate-900 mt-1">→ "She <span class="text-emerald-700 underline decoration-2">went</span> home." <span class="text-rose-600 font-normal">(Bukan <em>She has went</em> ❌)</span></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-slate-800">V3 → Wajib ditemani <em>have/has/had</em> (sudah) atau <em>to be</em> (pasif)</div>
+              <p class="font-semibold text-slate-900 mt-1">→ "She <span class="text-emerald-700 underline decoration-2">has gone</span> home." / "The cake <span class="text-emerald-700 underline decoration-2">was eaten</span>."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trap 4 -->
+        <div class="editorial-card rounded-2xl border border-slate-200/90 p-5">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-serif font-bold text-sm flex items-center justify-center">4</span>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-slate-900">Lupa "To Be" (am / is / are / was / were)</h3>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/90">
+              <div class="font-bold text-rose-900 mb-1">❌ Salah (Terbawa struktur Bahasa Indonesia):</div>
+              <p class="font-mono text-rose-800">"I working now."  |  "She very tired."</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/90">
+              <div class="font-bold text-emerald-950 mb-1">✅ Benar (Wajib ada <em>to be</em> sebelum V-ing atau kata sifat!):</div>
+              <p class="font-mono text-emerald-900">"I <strong>am</strong> working now."  |  "She <strong>is</strong> very tired."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 10: ACTIONABLE TIPS & TRICKS                        -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-3" data-title="Tips & Tricks">
+      <div class="mb-5">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-navy bg-navy-soft px-3.5 py-1 rounded-full border border-navy-border">Slide 10 • Langkah Praktis</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 mt-2.5 tracking-tight">Actionable Tips & Tricks — Kuasai Grammar di Writing & Speaking!</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1.5">Strategi nyata supaya ilmu 16 tenses langsung kepakai tanpa bikin kepala ngebul:</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Column 1: Writing -->
+        <div class="editorial-card rounded-2xl border border-slate-200/90 border-t-4 border-t-navy p-5 sm:p-6">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-11 h-11 rounded-2xl bg-navy text-white text-xl flex items-center justify-center shadow-xs">✍️</div>
+            <div>
+              <h3 class="font-serif text-xl font-bold text-slate-900">Untuk Writing</h3>
+              <p class="text-xs font-bold text-navy uppercase tracking-widest">Fokus: Akurasi & Struktur</p>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="p-4 rounded-xl bg-slate-50/95 border border-slate-200/80">
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">1. Cek "Time Marker" Dulu</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Sebelum pilih verb, lihat penanda waktunya (<code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800 font-mono text-xs">yesterday</code> → V2, <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800 font-mono text-xs">every day</code> → V1, <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800 font-mono text-xs">since</code> → have/has V3).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50/95 border border-slate-200/80">
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">2. Rumus Emas: 1 Klausa = 1 Main Verb</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Pastikan setiap kalimat punya Subjek + Verb utama yang jelas. Jangan menumpuk dua verb tanpa kata penghubung (<em>and, because, which</em>).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50/95 border border-slate-200/80">
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">3. Two-Pass Editing</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Tulis ide sampai selesai tanpa takut salah. Setelah beres, baca ulang khusus cek <em>Subject-Verb Agreement</em> (<em>he goes</em>, bukan <em>he go</em>) dan konsistensi tense.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Speaking -->
+        <div class="editorial-card rounded-2xl border border-slate-200/90 border-t-4 border-t-sky-600 p-5 sm:p-6">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-11 h-11 rounded-2xl bg-sky-700 text-white text-xl flex items-center justify-center shadow-xs">🎙️</div>
+            <div>
+              <h3 class="font-serif text-xl font-bold text-slate-900">Untuk Speaking</h3>
+              <p class="text-xs font-bold text-sky-700 uppercase tracking-widest">Fokus: Kelancaran & Percaya Diri</p>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="p-4 rounded-xl bg-slate-50/95 border border-slate-200/80">
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">1. Hafalkan dalam "Chunks" (Frasa Siap Pakai)</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Jangan merakit rumus di kepala saat ngomong. Hafalkan pola utuh seperti <em>"I've been meaning to..."</em>, <em>"I was wondering if..."</em>, <em>"I'm going to..."</em>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50/95 border border-slate-200/80">
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">2. Kuasai "Big 5 Tenses" Dulu (80% Percakapan)</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Fokus melancarkan <strong>Simple Present, Simple Past, Present Continuous, Present Perfect,</strong> dan <strong>Simple Future</strong> dulu.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-sky-50/75 border border-sky-200/90">
+              <h4 class="font-bold text-sky-950 text-sm sm:text-base mb-1">3. Fluency > Perfection</h4>
+              <p class="text-xs sm:text-sm text-sky-900 leading-relaxed">
+                Native speaker tetap paham kalau kamu bilang <em>"Yesterday I go to Bali"</em>. Jangan berhenti bicara di tengah kalimat demi mengoreksi V2—lanjutkan dulu!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 11: INTERACTIVE MINI QUIZ PART 1 (TOEFL BEGINNER)   -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-2" data-title="Practice 1">
+      <div class="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-navy bg-navy-soft px-3.5 py-1 rounded-full border border-navy-border">Slide 11 • TOEFL Structure Practice (Part 1)</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2 tracking-tight">Mini Quiz 1 — Verbs & Present / Past Logic</h2>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="px-3.5 py-1.5 rounded-xl bg-navy-dark text-white font-mono text-xs sm:text-sm font-bold shadow-xs">
+            Skor: <span class="quiz-score-display text-sky-300">0</span> / 8
+          </div>
+          <button
+            type="button"
+            class="quiz-reset-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition-colors cursor-pointer"
+          >
+            ↻ Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Question 1 -->
+        <article class="quiz-card editorial-card rounded-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between" data-answer="B">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold text-navy bg-navy-soft px-2.5 py-0.5 rounded-md border border-navy-border">Soal 01 • Simple Present</span>
+              <span class="quiz-status text-xs font-bold text-slate-400">Pilih A–D</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3 leading-relaxed">
+              Every morning, the library at our campus _______ at 8:00 AM sharp.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-option="A" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">A.</span> open
+              </button>
+              <button type="button" data-option="B" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">B.</span> opens
+              </button>
+              <button type="button" data-option="C" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">C.</span> opening
+              </button>
+              <button type="button" data-option="D" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">D.</span> have opened
+              </button>
+            </div>
+          </div>
+          <div class="quiz-feedback hidden mt-3 p-2.5 rounded-xl text-xs leading-relaxed">
+            <strong>Pembahasan:</strong> Penanda <em>Every morning</em> menunjukkan jadwal rutin (Simple Present), dan subjek tunggal <em>the library</em> (It) wajib memakai <strong>V-s/es (opens)</strong>.
+          </div>
+        </article>
+
+        <!-- Question 2 -->
+        <article class="quiz-card editorial-card rounded-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between" data-answer="C">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold text-navy bg-navy-soft px-2.5 py-0.5 rounded-md border border-navy-border">Soal 02 • Simple Past</span>
+              <span class="quiz-status text-xs font-bold text-slate-400">Pilih A–D</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3 leading-relaxed">
+              Dr. Hendra _______ an important research paper in Jakarta two months ago.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-option="A" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">A.</span> writes
+              </button>
+              <button type="button" data-option="B" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">B.</span> has written
+              </button>
+              <button type="button" data-option="C" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">C.</span> wrote
+              </button>
+              <button type="button" data-option="D" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">D.</span> written
+              </button>
+            </div>
+          </div>
+          <div class="quiz-feedback hidden mt-3 p-2.5 rounded-xl text-xs leading-relaxed">
+            <strong>Pembahasan:</strong> Ada waktu lampau spesifik (<em>two months ago</em>), sehingga harus memakai <strong>V2 (wrote)</strong> yang berdiri sendiri tanpa <em>has</em>.
+          </div>
+        </article>
+
+        <!-- Question 3 -->
+        <article class="quiz-card editorial-card rounded-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between" data-answer="A">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold text-navy bg-navy-soft px-2.5 py-0.5 rounded-md border border-navy-border">Soal 03 • Present Perfect Cont.</span>
+              <span class="quiz-status text-xs font-bold text-slate-400">Pilih A–D</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3 leading-relaxed">
+              The participants _______ for the keynote speaker in the main hall for almost an hour.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-option="A" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">A.</span> have been waiting
+              </button>
+              <button type="button" data-option="B" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">B.</span> are wait
+              </button>
+              <button type="button" data-option="C" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">C.</span> waited
+              </button>
+              <button type="button" data-option="D" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">D.</span> has been waiting
+              </button>
+            </div>
+          </div>
+          <div class="quiz-feedback hidden mt-3 p-2.5 rounded-xl text-xs leading-relaxed">
+            <strong>Pembahasan:</strong> Penanda durasi <em>for almost an hour</em> + subjek jamak <em>The participants</em> (They) menggunakan <strong>have been + V-ing</strong>.
+          </div>
+        </article>
+
+        <!-- Question 4 -->
+        <article class="quiz-card editorial-card rounded-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between" data-answer="D">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold text-navy bg-navy-soft px-2.5 py-0.5 rounded-md border border-navy-border">Soal 04 • V2 vs V3 Trap</span>
+              <span class="quiz-status text-xs font-bold text-slate-400">Pilih A–D</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3 leading-relaxed">
+              Please speak quietly; the committee has already _______ the final discussion.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-option="A" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">A.</span> begin
+              </button>
+              <button type="button" data-option="B" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">B.</span> began
+              </button>
+              <button type="button" data-option="C" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">C.</span> beginning
+              </button>
+              <button type="button" data-option="D" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">D.</span> begun
+              </button>
+            </div>
+          </div>
+          <div class="quiz-feedback hidden mt-3 p-2.5 rounded-xl text-xs leading-relaxed">
+            <strong>Pembahasan:</strong> Setelah kata bantu <em>has</em> (Present Perfect), wajib memakai <strong>V3 (begun)</strong> — bukan V2 (<em>began</em>). Pola irregular: <em>begin → began → begun</em>.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE 12: INTERACTIVE MINI QUIZ PART 2 (TOEFL BEGINNER)   -->
+    <!-- ========================================================= -->
+    <section class="slide flex-col justify-center my-auto py-2" data-title="Practice 2">
+      <div class="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-navy bg-navy-soft px-3.5 py-1 rounded-full border border-navy-border">Slide 12 • TOEFL Structure Practice (Part 2)</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2 tracking-tight">Mini Quiz 2 — Past Interruption, Future & Conditionals</h2>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="px-3.5 py-1.5 rounded-xl bg-navy-dark text-white font-mono text-xs sm:text-sm font-bold shadow-xs">
+            Skor: <span class="quiz-score-display text-sky-300">0</span> / 8
+          </div>
+          <button
+            type="button"
+            class="quiz-reset-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition-colors cursor-pointer"
+          >
+            ↻ Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Question 5 -->
+        <article class="quiz-card editorial-card rounded-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between" data-answer="B">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold text-navy bg-navy-soft px-2.5 py-0.5 rounded-md border border-navy-border">Soal 05 • Past Continuous</span>
+              <span class="quiz-status text-xs font-bold text-slate-400">Pilih A–D</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3 leading-relaxed">
+              The students _______ notes when the projector suddenly turned off.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-option="A" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">A.</span> was taking
+              </button>
+              <button type="button" data-option="B" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">B.</span> were taking
+              </button>
+              <button type="button" data-option="C" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">C.</span> taking
+              </button>
+              <button type="button" data-option="D" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">D.</span> will take
+              </button>
+            </div>
+          </div>
+          <div class="quiz-feedback hidden mt-3 p-2.5 rounded-xl text-xs leading-relaxed">
+            <strong>Pembahasan:</strong> Aktivitas mencatat sedang berlangsung di masa lalu lalu terinterupsi (<em>when the projector turned off</em>). Karena <em>students</em> jamak, gunakan <strong>were taking</strong>.
+          </div>
+        </article>
+
+        <!-- Question 6 -->
+        <article class="quiz-card editorial-card rounded-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between" data-answer="C">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold text-navy bg-navy-soft px-2.5 py-0.5 rounded-md border border-navy-border">Soal 06 • Future Perfect</span>
+              <span class="quiz-status text-xs font-bold text-slate-400">Pilih A–D</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3 leading-relaxed">
+              By the end of this month, Sarah _______ all modules of the English course.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-option="A" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">A.</span> completes
+              </button>
+              <button type="button" data-option="B" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">B.</span> completed
+              </button>
+              <button type="button" data-option="C" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">C.</span> will have completed
+              </button>
+              <button type="button" data-option="D" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">D.</span> will completing
+              </button>
+            </div>
+          </div>
+          <div class="quiz-feedback hidden mt-3 p-2.5 rounded-xl text-xs leading-relaxed">
+            <strong>Pembahasan:</strong> Frasa <em>By the end of this month</em> adalah sinyal target deadline masa depan ("akan sudah selesai"), yang memakai rumus <strong>will + have + V3</strong>.
+          </div>
+        </article>
+
+        <!-- Question 7 -->
+        <article class="quiz-card editorial-card rounded-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between" data-answer="A">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold text-navy bg-navy-soft px-2.5 py-0.5 rounded-md border border-navy-border">Soal 07 • Past Future Perfect</span>
+              <span class="quiz-status text-xs font-bold text-slate-400">Pilih A–D</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3 leading-relaxed">
+              If the team had checked the schedule carefully, they _______ the morning flight.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-option="A" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">A.</span> would not have missed
+              </button>
+              <button type="button" data-option="B" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">B.</span> will not miss
+              </button>
+              <button type="button" data-option="C" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">C.</span> would not missed
+              </button>
+              <button type="button" data-option="D" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">D.</span> had not missed
+              </button>
+            </div>
+          </div>
+          <div class="quiz-feedback hidden mt-3 p-2.5 rounded-xl text-xs leading-relaxed">
+            <strong>Pembahasan:</strong> Kalimat pengandaian masa lalu (<em>If + had + V3</em>) berpasangan dengan <strong>would + have + V3</strong> untuk hasil yang batal terjadi.
+          </div>
+        </article>
+
+        <!-- Question 8 -->
+        <article class="quiz-card editorial-card rounded-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between" data-answer="D">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold text-navy bg-navy-soft px-2.5 py-0.5 rounded-md border border-navy-border">Soal 08 • "To Be" Trap</span>
+              <span class="quiz-status text-xs font-bold text-slate-400">Pilih A–D</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3 leading-relaxed">
+              Look at the dark clouds! It _______ heavily in a few minutes.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-option="A" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">A.</span> going to rain
+              </button>
+              <button type="button" data-option="B" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">B.</span> raining
+              </button>
+              <button type="button" data-option="C" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">C.</span> is going to raining
+              </button>
+              <button type="button" data-option="D" class="quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer">
+                <span class="font-mono font-bold text-navy mr-1.5">D.</span> is going to rain
+              </button>
+            </div>
+          </div>
+          <div class="quiz-feedback hidden mt-3 p-2.5 rounded-xl text-xs leading-relaxed">
+            <strong>Pembahasan:</strong> Prediksi dengan bukti nyata (<em>Look at the dark clouds!</em>) memakai <strong>am/is/are + going to + V1</strong>. Jangan lupa <em>to be (is)</em> sebelum <em>going to</em>!
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING GLASSMORPHIC BOTTOM DOCK                         -->
+  <!-- ========================================================= -->
+  <footer class="fixed bottom-3 sm:bottom-4 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-5xl mx-auto pointer-events-auto bg-white/90 backdrop-blur-xl border border-slate-200/90 rounded-2xl px-2.5 sm:px-4 py-2 flex items-center justify-between gap-2 sm:gap-3 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.16)]">
+
+      <!-- Previous Button -->
+      <button
+        id="prevBtn"
+        type="button"
+        aria-label="Previous Slide"
+        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-800 disabled:opacity-35 disabled:pointer-events-none transition-all shrink-0 cursor-pointer"
+      >
+        <span>←</span>
+        <span class="hidden sm:inline">Prev</span>
+      </button>
+
+      <!-- Quick-Jump Pill Buttons (Scrollable on smaller screens) -->
+      <div id="pillContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-1">
+        <!-- Pills injected dynamically via JS -->
+      </div>
+
+      <!-- Slide Counter + Next Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="slideCounter" class="font-mono text-xs font-semibold text-slate-600 bg-slate-100/95 border border-slate-200/80 px-2.5 py-1.5 rounded-lg">
+          1 / 12
+        </span>
+        <button
+          id="nextBtn"
+          type="button"
+          aria-label="Next Slide"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy hover:bg-navy-dark active:scale-95 text-white disabled:opacity-35 disabled:pointer-events-none transition-all shadow-xs cursor-pointer"
+        >
+          <span class="hidden sm:inline">Next</span>
+          <span>→</span>
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE OVERVIEW MODAL (Press G or click "Semua Slide")     -->
+  <!-- ========================================================= -->
+  <div
+    id="overviewModal"
+    aria-hidden="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/50 backdrop-blur-sm"
+  >
+    <div class="bg-mist border border-slate-200 rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 bg-white border-b border-slate-200/80 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900">Navigasi Cepat Semua Slide</h3>
+          <p class="text-xs text-slate-500">Pilih slide untuk langsung melompat ke bagian tersebut (Esc untuk tutup)</p>
+        </div>
+        <button
+          id="closeOverviewBtn"
+          type="button"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Tutup"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="overviewGrid" class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 overflow-y-auto">
+        <!-- Slide cards generated dynamically from existing slides -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PRESENTATION & INTERACTIVE QUIZ CONTROLLER SCRIPT         -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const slideCounter = document.getElementById('slideCounter');
+      const progressBar = document.getElementById('progressBar');
+      const pillContainer = document.getElementById('pillContainer');
+      const brandHomeBtn = document.getElementById('brandHomeBtn');
+
+      // Active Recall Formula Blur Controls
+      const toggleFormulaBtn = document.getElementById('toggleFormulaBtn');
+      const formulaToggleLabel = document.getElementById('formulaToggleLabel');
+      const formulaEyeIcon = document.getElementById('formulaEyeIcon');
+      const formulaChips = Array.from(document.querySelectorAll('.formula-chip'));
+
+      // Overview Modal Controls
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const openOverviewBtn = document.getElementById('openOverviewBtn');
+      const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+
+      let currentIndex = 0;
+      let lastDirection = 'next';
+
+      // Build Quick-Jump Pill Buttons & Overview Cards from existing slides
+      slides.forEach((slide, idx) => {
+        const label = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+        const headingEl = slide.querySelector('h1, h2');
+        const headingText = headingEl ? headingEl.textContent.trim() : label;
+
+        // Bottom Dock Pill
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.textContent = label;
+        pill.dataset.index = idx;
+        pill.className =
+          'nav-pill px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border';
+        pill.addEventListener('click', () => goToSlide(idx));
+        pillContainer.appendChild(pill);
+
+        // Overview Modal Card
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.dataset.index = idx;
+        card.className =
+          'overview-card text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-navy transition-all cursor-pointer flex flex-col justify-between gap-2 shadow-2xs';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] font-bold text-navy bg-navy-soft px-2 py-0.5 rounded-md">${idx + 1 < 10 ? '0' : ''}${idx + 1}</span>
+            <span class="text-[11px] font-semibold text-slate-400">${label}</span>
+          </div>
+          <div class="font-serif font-bold text-sm text-slate-900 line-clamp-2 leading-snug">${headingText}</div>
+        `;
+        card.addEventListener('click', () => {
+          goToSlide(idx);
+          closeOverview();
+        });
+        overviewGrid.appendChild(card);
+      });
+
+      const pills = Array.from(document.querySelectorAll('.nav-pill'));
+      const overviewCards = Array.from(document.querySelectorAll('.overview-card'));
+
+      function updateUI() {
+        // Toggle active slide with directional animation class
+        slides.forEach((slide, idx) => {
+          slide.classList.remove('active', 'dir-next', 'dir-prev');
+          if (idx === currentIndex) {
+            slide.classList.add('active', lastDirection === 'prev' ? 'dir-prev' : 'dir-next');
+          }
+        });
+
+        // Update slide counter & top progress bar
+        slideCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+        const progressPercent = ((currentIndex + 1) / totalSlides) * 100;
+        progressBar.style.width = `${progressPercent}%`;
+
+        // Update Prev / Next button states
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === totalSlides - 1;
+
+        // Highlight active quick-jump pill & keep it centered in view
+        pills.forEach((pill, idx) => {
+          if (idx === currentIndex) {
+            pill.className =
+              'nav-pill px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-navy-dark text-white border-navy-dark shadow-xs';
+            pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } else {
+            pill.className =
+              'nav-pill px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer bg-slate-50 text-slate-600 border-slate-200/80 hover:bg-blue-50/70 hover:text-navy';
+          }
+        });
+
+        // Highlight active card inside Overview Modal
+        overviewCards.forEach((card, idx) => {
+          if (idx === currentIndex) {
+            card.classList.add('ring-2', 'ring-navy', 'border-navy');
+          } else {
+            card.classList.remove('ring-2', 'ring-navy', 'border-navy');
+          }
+        });
+
+        // Scroll window smoothly back to top on slide change
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function goToSlide(index) {
+        if (index < 0 || index >= totalSlides || index === currentIndex) return;
+        lastDirection = index > currentIndex ? 'next' : 'prev';
+        currentIndex = index;
+        updateUI();
+      }
+
+      function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+          lastDirection = 'next';
+          currentIndex++;
+          updateUI();
+        }
+      }
+
+      function prevSlide() {
+        if (currentIndex > 0) {
+          lastDirection = 'prev';
+          currentIndex--;
+          updateUI();
+        }
+      }
+
+      // Active Recall Formula Blur Logic
+      toggleFormulaBtn.addEventListener('click', () => {
+        const isBlurred = document.body.classList.toggle('blur-formulas');
+        formulaChips.forEach((chip) => chip.classList.remove('revealed'));
+        if (isBlurred) {
+          toggleFormulaBtn.classList.add('bg-navy-soft', 'border-navy-border', 'text-navy');
+          formulaEyeIcon.textContent = '🙈';
+          formulaToggleLabel.textContent = 'Rumus Disembunyikan';
+        } else {
+          toggleFormulaBtn.classList.remove('bg-navy-soft', 'border-navy-border', 'text-navy');
+          formulaEyeIcon.textContent = '👁️';
+          formulaToggleLabel.textContent = 'Mode Uji Rumus';
+        }
+      });
+
+      formulaChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (document.body.classList.contains('blur-formulas')) {
+            chip.classList.toggle('revealed');
+          }
+        });
+      });
+
+      // =========================================================
+      // INTERACTIVE TOEFL PRACTICE QUIZ CONTROLLER (SLIDES 11-12)
+      // =========================================================
+      const quizCards = Array.from(document.querySelectorAll('.quiz-card'));
+      const scoreDisplays = Array.from(document.querySelectorAll('.quiz-score-display'));
+      const resetBtns = Array.from(document.querySelectorAll('.quiz-reset-btn'));
+
+      function updateQuizScore() {
+        const correctCount = quizCards.filter((c) => c.dataset.result === 'correct').length;
+        scoreDisplays.forEach((el) => {
+          el.textContent = correctCount;
+        });
+      }
+
+      quizCards.forEach((card) => {
+        const correctOpt = card.getAttribute('data-answer');
+        const options = Array.from(card.querySelectorAll('.quiz-opt'));
+        const feedback = card.querySelector('.quiz-feedback');
+        const statusEl = card.querySelector('.quiz-status');
+
+        options.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (card.dataset.answered === 'true') return;
+            card.dataset.answered = 'true';
+
+            const chosen = btn.getAttribute('data-option');
+            const isCorrect = chosen === correctOpt;
+            card.dataset.result = isCorrect ? 'correct' : 'wrong';
+
+            // Lock all buttons and highlight correct/wrong choices
+            options.forEach((optBtn) => {
+              optBtn.disabled = true;
+              optBtn.classList.remove('hover:bg-blue-50/70', 'hover:border-navy/40', 'cursor-pointer');
+              optBtn.classList.add('cursor-default');
+
+              const optVal = optBtn.getAttribute('data-option');
+              if (optVal === correctOpt) {
+                optBtn.className =
+                  'quiz-opt text-left px-3 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-950 cursor-default';
+              } else if (optVal === chosen && !isCorrect) {
+                optBtn.className =
+                  'quiz-opt text-left px-3 py-2 rounded-xl border-2 border-rose-400 bg-rose-50 text-xs sm:text-sm font-semibold text-rose-900 cursor-default';
+              } else {
+                optBtn.classList.add('opacity-55');
+              }
+            });
+
+            // Update card border & feedback banner
+            if (isCorrect) {
+              card.classList.remove('border-slate-200/90');
+              card.classList.add('border-emerald-300');
+              statusEl.textContent = '✅ Benar!';
+              statusEl.className = 'quiz-status text-xs font-bold text-emerald-700';
+              feedback.className =
+                'quiz-feedback mt-3 p-2.5 rounded-xl text-xs leading-relaxed bg-emerald-50/85 border border-emerald-200 text-emerald-950';
+            } else {
+              card.classList.remove('border-slate-200/90');
+              card.classList.add('border-rose-300');
+              statusEl.textContent = `❌ Jawaban: ${correctOpt}`;
+              statusEl.className = 'quiz-status text-xs font-bold text-rose-700';
+              feedback.className =
+                'quiz-feedback mt-3 p-2.5 rounded-xl text-xs leading-relaxed bg-rose-50/85 border border-rose-200 text-rose-950';
+            }
+
+            updateQuizScore();
+          });
+        });
+      });
+
+      resetBtns.forEach((resetBtn) => {
+        resetBtn.addEventListener('click', () => {
+          quizCards.forEach((card) => {
+            delete card.dataset.answered;
+            delete card.dataset.result;
+            card.classList.remove('border-emerald-300', 'border-rose-300');
+            card.classList.add('border-slate-200/90');
+
+            const statusEl = card.querySelector('.quiz-status');
+            statusEl.textContent = 'Pilih A–D';
+            statusEl.className = 'quiz-status text-xs font-bold text-slate-400';
+
+            const feedback = card.querySelector('.quiz-feedback');
+            feedback.className = 'quiz-feedback hidden mt-3 p-2.5 rounded-xl text-xs leading-relaxed';
+
+            const options = Array.from(card.querySelectorAll('.quiz-opt'));
+            options.forEach((optBtn) => {
+              optBtn.disabled = false;
+              optBtn.className =
+                'quiz-opt text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-blue-50/70 hover:border-navy/40 text-xs sm:text-sm font-medium text-slate-800 transition-all cursor-pointer';
+            });
+          });
+          updateQuizScore();
+        });
+      });
+
+      // Overview Modal Logic
+      function openOverview() {
+        overviewModal.classList.remove('hidden');
+        overviewModal.classList.add('flex');
+        overviewModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeOverview() {
+        overviewModal.classList.add('hidden');
+        overviewModal.classList.remove('flex');
+        overviewModal.setAttribute('aria-hidden', 'true');
+      }
+
+      openOverviewBtn.addEventListener('click', openOverview);
+      closeOverviewBtn.addEventListener('click', closeOverview);
+      overviewModal.addEventListener('click', (e) => {
+        if (e.target === overviewModal) closeOverview();
+      });
+
+      // Button Click Listeners
+      prevBtn.addEventListener('click', prevSlide);
+      nextBtn.addEventListener('click', nextSlide);
+      brandHomeBtn.addEventListener('click', () => goToSlide(0));
+
+      // Keyboard Navigation
+      document.addEventListener('keydown', (event) => {
+        const tag = event.target.tagName.toLowerCase();
+        if (tag === 'input' || tag === 'textarea') return;
+
+        if (event.key === 'Escape' && !overviewModal.classList.contains('hidden')) {
+          event.preventDefault();
+          closeOverview();
+          return;
+        }
+
+        if (event.key === 'g' || event.key === 'G') {
+          event.preventDefault();
+          if (overviewModal.classList.contains('hidden')) {
+            openOverview();
+          } else {
+            closeOverview();
+          }
+          return;
+        }
+
+        if (!overviewModal.classList.contains('hidden')) return;
+
+        if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+          event.preventDefault();
+          nextSlide();
+        } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+          event.preventDefault();
+          prevSlide();
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          goToSlide(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          goToSlide(totalSlides - 1);
+        }
+      });
+
+      // Touch Swipe Support for Mobile/Tablet
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      document.addEventListener(
+        'touchstart',
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+
+      document.addEventListener(
+        'touchend',
+        (e) => {
+          if (!overviewModal.classList.contains('hidden')) return;
+          touchEndX = e.changedTouches[0].screenX;
+          const swipeDistance = touchEndX - touchStartX;
+          if (Math.abs(swipeDistance) > 60) {
+            if (swipeDistance < 0) {
+              nextSlide();
+            } else {
+              prevSlide();
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      // Initialize first slide state
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
